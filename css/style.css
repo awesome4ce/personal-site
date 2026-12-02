@@ -1041,8 +1041,3 @@ hr.rule + .sec-title, hr.rule + .grid-2 { margin-top: 20px; }
   .below { display: grid; grid-template-columns: 1fr 400px; column-gap: 56px; padding: 0 65px 0 73px; }
   .below > .card:last-child { justify-self: center; width: 320px; }
 }
-
-/* Play: the bike that rolls across under the nav when the tab opens (added by JS, removed when it leaves the screen) */
-.bike-ride { position: fixed; left: 0; z-index: 9; width: 84px; height: 50px; pointer-events: none; will-change: transform; }
-.bike-ride svg { display: block; overflow: visible; }
-.bike-ride .bw, .bike-ride .crank { transform-box: fill-box; transform-origin: 50% 50%; }

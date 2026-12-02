@@ -429,34 +429,7 @@
   document.addEventListener("mouseleave", () => { ptrX = -1; syncHot(); });
   addEventListener("scroll", () => requestAnimationFrame(syncHot), { passive: true });
 
-  // Play: a small road bike rolls across the top of the page, just under the nav, wheels turning with the distance travelled
-  const BIKE_SVG = `<svg viewBox="0 0 84 50" width="84" height="50">
-    <ellipse cx="42" cy="48.4" rx="33" ry="1.5" fill="rgba(0,0,0,.28)"/>
-    <g class="bw"><circle cx="17" cy="35" r="12" fill="none" stroke="#f6f3ec" stroke-width="2.4"/><path d="M17 23v24M5 35h24M8.5 26.5l17 17M25.5 26.5l-17 17" stroke="#f6f3ec" stroke-width=".8" opacity=".55"/><circle cx="17" cy="35" r="1.6" fill="#f6f3ec"/></g>
-    <g class="bw"><circle cx="67" cy="35" r="12" fill="none" stroke="#f6f3ec" stroke-width="2.4"/><path d="M67 23v24M55 35h24M58.5 26.5l17 17M75.5 26.5l-17 17" stroke="#f6f3ec" stroke-width=".8" opacity=".55"/><circle cx="67" cy="35" r="1.6" fill="#f6f3ec"/></g>
-    <path d="M17 35 L37 36 L31 16 Z M31 16 L57 16 L37 36 M57 16 L67 35 M31 16 L30.5 13" fill="none" style="stroke:var(--red)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M26 12.6h9M57 16l-1-4 6-1q4 0 4 4q0 3-3 3" fill="none" stroke="#f6f3ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <g class="crank"><circle cx="37" cy="36" r="6" fill="none"/><circle cx="37" cy="36" r="3.6" fill="none" stroke="#f6f3ec" stroke-width="1.4"/><path d="M37 30.5v11" stroke="#f6f3ec" stroke-width="1.6" stroke-linecap="round"/></g>
-  </svg>`;
-  const rideBike = () => {
-    if (reduceMotion || !document.body.animate) return;
-    document.querySelector(".bike-ride")?.remove();
-    const el = document.createElement("div");
-    el.className = "bike-ride";
-    el.setAttribute("aria-hidden", "true");
-    el.style.top = `${$(".nav").getBoundingClientRect().bottom + 8}px`;
-    el.innerHTML = BIKE_SVG;
-    document.body.appendChild(el);
-    const W = 84, dist = innerWidth + W * 2, dur = Math.min(3400, Math.max(2000, dist * 1.9));
-    const opts = { duration: dur, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards" };
-    const turns = (dist / (2 * Math.PI * 12)) * 360;     // wheel radius 12: roll, don't skid
-    el.animate([{ transform: `translateX(${-W}px)` }, { transform: `translateX(${innerWidth + W}px)` }], opts).finished.then(() => el.remove());
-    el.querySelectorAll(".bw").forEach((w) => w.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${turns}deg)` }], opts));
-    el.querySelector(".crank").animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${turns / 2.6}deg)` }], opts);
-  };
-
   const after = {
-    play: () => rideBike(),
     work: () => {
       const rows = [...document.querySelectorAll(".role-row")];
       const links = [...document.querySelectorAll(".rail a[data-to]")];
