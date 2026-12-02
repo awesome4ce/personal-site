@@ -151,12 +151,14 @@
           <div class="pc pc-photo behind" data-card="then">
             <span class="ix red">S<br>♥</span>
             ${S.babyPhoto ? img(S.babyPhoto, `${S.name} as a kid`, "320px") : `<div class="plain-back"><span class="pip red">♥</span></div>`}
+            ${S.babyPhoto && S.headshot ? `<div class="peek" aria-hidden="true">${img(S.headshot, "", "320px")}</div>` : ""}
             <span class="ix red flip">S<br>♥</span>
             ${S.babyPhoto ? `<span class="pc-tag">then</span>` : ""}
           </div>
           <div class="pc pc-photo front" data-card="now">
             <span class="ix">E<br>♠</span>
             ${S.headshot ? img(S.headshot, S.name, "320px", true) : `<div class="photo-ph">your photo here<br><small>photos/headshot.jpg</small></div>`}
+            ${S.babyPhoto && S.headshot ? `<div class="peek" aria-hidden="true">${img(S.babyPhoto, "", "320px")}</div>` : ""}
             <span class="ix flip">E<br>♠</span>
             ${S.babyPhoto ? `<span class="pc-tag">now</span>` : ""}
           </div>
@@ -578,6 +580,35 @@
         hand.addEventListener("click", () => { clearTimeout(backTimer); backTimer = setTimeout(() => { if (thenUp()) swap(); }, 4000); });
       }
       hand.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swap(); } });
+
+      // see-through lens: a circle trails the cursor over the front card and shows the other photo through it
+      if (S.headshot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        let card = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+        const ease = reduceMotion ? 1 : 0.22;
+        // pointer position in the card's own (unrotated) coordinates, relative to its photo area
+        const local = (e, c) => {
+          const r = hand.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, pk = c.querySelector(".peek");
+          const p = new DOMMatrix(getComputedStyle(c).transform).inverse()
+            .transformPoint(new DOMPoint(e.clientX - (r.left + c.offsetLeft + w / 2), e.clientY - (r.top + c.offsetTop + h / 2)));
+          return [p.x + w / 2 - pk.offsetLeft, p.y + h / 2 - pk.offsetTop];
+        };
+        const draw = () => {
+          x += (tx - x) * ease; y += (ty - y) * ease;
+          if (card) { card.style.setProperty("--mx", `${x}px`); card.style.setProperty("--my", `${y}px`); }
+          raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(draw) : 0;
+        };
+        const stop = () => { hand.querySelectorAll(".peeking").forEach((c) => c.classList.remove("peeking")); card = null; };
+        hand.addEventListener("pointermove", (e) => {
+          const front = hand.querySelector(".pc.front");
+          if (busy || e.target.closest(".pc") !== front) return stop();
+          [tx, ty] = local(e, front);
+          if (card !== front) { stop(); card = front; x = tx; y = ty; draw(); }
+          front.classList.add("peeking");
+          if (!raf) raf = requestAnimationFrame(draw);
+        });
+        hand.addEventListener("pointerleave", stop);
+        hand.addEventListener("click", stop);
+      }
     },
     eats: () => {
       $("#rain").addEventListener("click", () => sushiRain());
