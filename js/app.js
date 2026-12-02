@@ -151,14 +151,12 @@
           <div class="pc pc-photo behind" data-card="then">
             <span class="ix red">S<br>♥</span>
             ${S.babyPhoto ? img(S.babyPhoto, `${S.name} as a kid`, "320px") : `<div class="plain-back"><span class="pip red">♥</span></div>`}
-            ${S.babyPhoto && S.headshot ? `<div class="peek" aria-hidden="true">${img(S.headshot, "", "320px")}</div>` : ""}
             <span class="ix red flip">S<br>♥</span>
             ${S.babyPhoto ? `<span class="pc-tag">then</span>` : ""}
           </div>
           <div class="pc pc-photo front" data-card="now">
             <span class="ix">E<br>♠</span>
             ${S.headshot ? img(S.headshot, S.name, "320px", true) : `<div class="photo-ph">your photo here<br><small>photos/headshot.jpg</small></div>`}
-            ${S.babyPhoto && S.headshot ? `<div class="peek" aria-hidden="true">${img(S.babyPhoto, "", "320px")}</div>` : ""}
             <span class="ix flip">E<br>♠</span>
             ${S.babyPhoto ? `<span class="pc-tag">now</span>` : ""}
           </div>
@@ -431,7 +429,34 @@
   document.addEventListener("mouseleave", () => { ptrX = -1; syncHot(); });
   addEventListener("scroll", () => requestAnimationFrame(syncHot), { passive: true });
 
+  // Play: a small road bike rolls across the top of the page, just under the nav, wheels turning with the distance travelled
+  const BIKE_SVG = `<svg viewBox="0 0 84 50" width="84" height="50">
+    <ellipse cx="42" cy="48.4" rx="33" ry="1.5" fill="rgba(0,0,0,.28)"/>
+    <g class="bw"><circle cx="17" cy="35" r="12" fill="none" stroke="#f6f3ec" stroke-width="2.4"/><path d="M17 23v24M5 35h24M8.5 26.5l17 17M25.5 26.5l-17 17" stroke="#f6f3ec" stroke-width=".8" opacity=".55"/><circle cx="17" cy="35" r="1.6" fill="#f6f3ec"/></g>
+    <g class="bw"><circle cx="67" cy="35" r="12" fill="none" stroke="#f6f3ec" stroke-width="2.4"/><path d="M67 23v24M55 35h24M58.5 26.5l17 17M75.5 26.5l-17 17" stroke="#f6f3ec" stroke-width=".8" opacity=".55"/><circle cx="67" cy="35" r="1.6" fill="#f6f3ec"/></g>
+    <path d="M17 35 L37 36 L31 16 Z M31 16 L57 16 L37 36 M57 16 L67 35 M31 16 L30.5 13" fill="none" style="stroke:var(--red)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M26 12.6h9M57 16l-1-4 6-1q4 0 4 4q0 3-3 3" fill="none" stroke="#f6f3ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="crank"><circle cx="37" cy="36" r="6" fill="none"/><circle cx="37" cy="36" r="3.6" fill="none" stroke="#f6f3ec" stroke-width="1.4"/><path d="M37 30.5v11" stroke="#f6f3ec" stroke-width="1.6" stroke-linecap="round"/></g>
+  </svg>`;
+  const rideBike = () => {
+    if (reduceMotion || !document.body.animate) return;
+    document.querySelector(".bike-ride")?.remove();
+    const el = document.createElement("div");
+    el.className = "bike-ride";
+    el.setAttribute("aria-hidden", "true");
+    el.style.top = `${$(".nav").getBoundingClientRect().bottom + 8}px`;
+    el.innerHTML = BIKE_SVG;
+    document.body.appendChild(el);
+    const W = 84, dist = innerWidth + W * 2, dur = Math.min(3400, Math.max(2000, dist * 1.9));
+    const opts = { duration: dur, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards" };
+    const turns = (dist / (2 * Math.PI * 12)) * 360;     // wheel radius 12: roll, don't skid
+    el.animate([{ transform: `translateX(${-W}px)` }, { transform: `translateX(${innerWidth + W}px)` }], opts).finished.then(() => el.remove());
+    el.querySelectorAll(".bw").forEach((w) => w.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${turns}deg)` }], opts));
+    el.querySelector(".crank").animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${turns / 2.6}deg)` }], opts);
+  };
+
   const after = {
+    play: () => rideBike(),
     work: () => {
       const rows = [...document.querySelectorAll(".role-row")];
       const links = [...document.querySelectorAll(".rail a[data-to]")];
@@ -562,10 +587,11 @@
       const swap = () => {
         if (busy) return; busy = true;
         const front = hand.querySelector(".front"), back = hand.querySelector(".behind");
-        back.classList.add("pull");                       // slide the back card out to the side
+        back.classList.add("pull");                       // fan the cards apart: back card slides out, front tilts away
+        front.classList.add("fan");
         setTimeout(() => {
           back.classList.remove("pull", "behind"); back.classList.add("front");
-          front.classList.remove("front"); front.classList.add("behind");
+          front.classList.remove("front", "fan"); front.classList.add("behind");
           hand.classList.add("used");
           setTimeout(() => (busy = false), 450);
         }, 260);
@@ -581,34 +607,6 @@
       }
       hand.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swap(); } });
 
-      // see-through lens: a circle trails the cursor over the front card and shows the other photo through it
-      if (S.headshot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        let card = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-        const ease = reduceMotion ? 1 : 0.22;
-        // pointer position in the card's own (unrotated) coordinates, relative to its photo area
-        const local = (e, c) => {
-          const r = hand.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, pk = c.querySelector(".peek");
-          const p = new DOMMatrix(getComputedStyle(c).transform).inverse()
-            .transformPoint(new DOMPoint(e.clientX - (r.left + c.offsetLeft + w / 2), e.clientY - (r.top + c.offsetTop + h / 2)));
-          return [p.x + w / 2 - pk.offsetLeft, p.y + h / 2 - pk.offsetTop];
-        };
-        const draw = () => {
-          x += (tx - x) * ease; y += (ty - y) * ease;
-          if (card) { card.style.setProperty("--mx", `${x}px`); card.style.setProperty("--my", `${y}px`); }
-          raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(draw) : 0;
-        };
-        const stop = () => { hand.querySelectorAll(".peeking").forEach((c) => c.classList.remove("peeking")); card = null; };
-        hand.addEventListener("pointermove", (e) => {
-          const front = hand.querySelector(".pc.front");
-          if (busy || e.target.closest(".pc") !== front) return stop();
-          [tx, ty] = local(e, front);
-          if (card !== front) { stop(); card = front; x = tx; y = ty; draw(); }
-          front.classList.add("peeking");
-          if (!raf) raf = requestAnimationFrame(draw);
-        });
-        hand.addEventListener("pointerleave", stop);
-        hand.addEventListener("click", stop);
-      }
     },
     eats: () => {
       $("#rain").addEventListener("click", () => sushiRain());
