@@ -587,11 +587,10 @@
       const swap = () => {
         if (busy) return; busy = true;
         const front = hand.querySelector(".front"), back = hand.querySelector(".behind");
-        back.classList.add("pull");                       // fan the cards apart: back card slides out, front tilts away
-        front.classList.add("fan");
+        back.classList.add("pull");                       // slide the back card out to the side
         setTimeout(() => {
           back.classList.remove("pull", "behind"); back.classList.add("front");
-          front.classList.remove("front", "fan"); front.classList.add("behind");
+          front.classList.remove("front"); front.classList.add("behind");
           hand.classList.add("used");
           setTimeout(() => (busy = false), 450);
         }, 260);
@@ -606,7 +605,6 @@
         hand.addEventListener("click", () => { clearTimeout(backTimer); backTimer = setTimeout(() => { if (thenUp()) swap(); }, 4000); });
       }
       hand.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swap(); } });
-
     },
     eats: () => {
       $("#rain").addEventListener("click", () => sushiRain());

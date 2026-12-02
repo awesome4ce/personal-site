@@ -1022,11 +1022,6 @@ hr.rule + .sec-title, hr.rule + .grid-2 { margin-top: 20px; }
 }
 .nav { border-bottom: 1px solid rgba(0,0,0,.35) !important; }
 
-/* hover leaves the cards still; they fan apart on click instead, as part of the swap */
-.hand:hover .pc.front  { transform: rotate(4deg); }
-.hand:hover .pc.behind { transform: translate(-34px, -10px) rotate(-9deg); }
-.hand .pc.front.fan    { transform: translate(14px, 0) rotate(8deg); }
-
 /* hero line: each part stays whole, so a narrow screen breaks at a dot, never inside "Problem-Solving Junkie" */
 .sub .seg { white-space: nowrap; }
 
