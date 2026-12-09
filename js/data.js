@@ -259,12 +259,12 @@ window.SITE = {
       note: "Also poker. You can lose most hands and still win the night if you size up when the odds are yours." },
     { text: "Invert, always invert.", author: "Charlie Munger",
       note: "Start with how the thesis dies. At ACORE that meant rebuilding the cash flow as if the sponsor's numbers were wrong." },
+    { text: "The crypto market today has a market capitalization of about $2 trillion in round numbers, which tells you that I haven't been right on this call.", author: "Ken Griffin, on crypto (Bloomberg, 2022)",
+      note: "One of the best investors alive, saying it plainly on camera. Being wrong is part of the job; staying wrong isn't." },
     { text: "In the short run, the market is a voting machine but in the long run, it is a weighing machine.", author: "Benjamin Graham",
       note: "Same idea as the notes on my home page: short run, all variance; long run, expected value." },
     { text: "Put all your eggs in one basket and then watch that basket.", author: "Andrew Carnegie",
       note: "Conviction is only worth something if you keep checking it." },
-    { text: "Being too far ahead of your time is indistinguishable from being wrong.", author: "Howard Marks",
-      note: "" },
     { text: "It never was my thinking that made the big money for me. It always was my sitting.", author: "Reminiscences of a Stock Operator",
       note: "" },
     { text: "The first principle is that you must not fool yourself, and you are the easiest person to fool.", author: "Richard Feynman",
@@ -277,8 +277,6 @@ window.SITE = {
       note: "The result is the small, visible part. The reps nobody sees are the real work." },
     { text: "It never gets easier, you just go faster.", author: "Greg LeMond",
       note: "Mile 120 of a century says hi." },
-    { text: "Go be a f***ing dawg.", author: "My dad",
-      note: "" },
   ],
 
   /* ---------------- READS ---------------- */
