@@ -174,6 +174,7 @@ figcaption span { color: var(--muted); margin-left: 6px; }
 .qcard-front { background: #fff; transform: rotateY(180deg); padding: 28px 28px 22px; display: flex; flex-direction: column; justify-content: center; }
 .qcard-front blockquote { margin: 0; font: italic 400 19px/1.35 var(--serif); color: var(--ink); }
 .qcard-front cite { margin-top: 10px; font: normal 13px var(--sans); color: var(--muted); }
+.qcard-front blockquote.long { font-size: 16px; }
 .ix { position: absolute; top: 9px; left: 11px; font: 600 13px/1.05 var(--sans); text-align: center; color: var(--ink); }
 .ix.red { color: var(--red); }
 .deal-copy p { margin: 0 0 16px; color: var(--muted); max-width: 36ch; }
@@ -218,6 +219,7 @@ figcaption span { color: var(--muted); margin-left: 6px; }
       .qcard { width: 240px; height: 180px; }
   .qcard-front { padding: 24px 20px 16px; }
   .qcard-front blockquote { font-size: 16px; }
+  .qcard-front blockquote.long { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .qcard { opacity: 1 !important; } }
 
@@ -808,6 +810,7 @@ html, body { overflow-x: clip; }
 .roles { display: grid; }
 .role-row { display: grid; grid-template-columns: 250px 1fr; gap: 56px; padding: 56px 0; scroll-margin-top: 96px; }
 .role-row:first-child { padding-top: 0; }
+.role-row:last-child { padding-bottom: 0; }
 .role-stat { font: 400 clamp(46px, 5.4vw, 68px)/1 var(--serif); color: var(--ink); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
 .role-stat small { display: block; margin-top: 12px; font: 500 14px/1.4 var(--sans); letter-spacing: 0; color: var(--accent); }
 .role-row.is-next .role-stat { color: var(--accent); }
@@ -824,7 +827,8 @@ html, body { overflow-x: clip; }
 }
 
 /* leadership: three columns, separated by space only */
-.leadership { margin-top: 56px; padding-top: 24px; }
+.leadership { margin-top: 0; padding-top: 0; }
+.leadership .sec-title { margin-top: 72px; }
 .lead-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; }
 .lead-when { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 .lead-list h3 { margin: 0 0 4px; font-size: 22px; }
@@ -843,7 +847,7 @@ html, body { overflow-x: clip; }
   .role-row { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
   .role-row:first-child { padding-top: 8px; }
   .lead-list { grid-template-columns: 1fr; gap: 44px; }
-  .leadership { margin-top: 40px; }
+  .leadership .sec-title { margin-top: 48px; }
 }
 .roles { grid-template-columns: minmax(0, 1fr); }
 .role-body, .role-stat, .role-co > div { min-width: 0; }

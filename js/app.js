@@ -290,7 +290,7 @@
     reads: () => {
       const tags = [...new Set(S.reads.flatMap((r) => [r.type === "book" ? "books" : "articles", ...r.tags]))];
       return `
-      ${header(S.showReads ? "Quotes & Reads" : "Quotes", "Keep moving when life won't wait, put in the reps nobody sees, and take the good bets." + (S.showReads ? " Plus a few reads worth your time." : ""))}
+      ${header(S.showReads ? "Quotes & Reads" : "Quotes", "Size up the good bets, know how you'd be wrong, and keep moving when life won't wait." + (S.showReads ? " Plus a few reads worth your time." : ""))}
       <div class="deal-area">
         <div class="deal-stage">
           <div class="shoe" aria-hidden="true">
@@ -609,6 +609,7 @@
           ix.innerHTML = `${ranks[(Math.random() * ranks.length) | 0]}<br>${s}`;
           ix.className = "ix" + (isRed(s) ? " red" : "");
           $("#q-text").textContent = `“${S.quotes[i].text}”`;
+          $("#q-text").classList.toggle("long", S.quotes[i].text.length > 100);   // long quotes get smaller type so they fit the card
           $("#q-by").textContent = S.quotes[i].author ? `— ${S.quotes[i].author}` : "";
           card.className = "qcard";
           void card.offsetWidth;
