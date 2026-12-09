@@ -10,13 +10,13 @@ web
 Static HTML, CSS and vanilla JS, no framework (confirmed by the owner). All content lives in `js/data.js`; pages are rendered by `js/app.js`. Deployed on Vercel from `main`.
 
 ## Users
-Primary: recruiters and hiring managers (real estate, finance, quant) deciding whether to interview Ethan Seung, a Stanford data science student. They arrive from a resume, LinkedIn or an email signature and give the site about a minute. Secondary audiences (peers, friends) are not confirmed as a design target.
+Primary: recruiters and hiring managers (long/short equity and other investing seats first, then finance and quant; real estate is secondary) deciding whether to interview Ethan Seung, a Stanford data science student. They arrive from a resume, LinkedIn or an email signature and give the site about a minute. Secondary audiences (peers, friends) are not confirmed as a design target.
 
 ## Product Purpose
 A personal site for Ethan Seung (Stanford, B.S. Data Science, Quantitative Finance concentration) that makes a recruiter believe, within about 60 seconds, that he is both rigorous and fun: credible on work, memorable on personality, with neither dominating.
 
 ## Positioning
-Chess and poker led to finding edges, first in sports analytics, then AI, then real estate credit underwriting, with Tishman Speyer acquisitions (summer 2027) next. Outside work: century rides, mountains, and trying everything on a menu at least once, tracked on Beli. A neighboring student site cannot truthfully copy this specific path and the Eats and Rides pages as evidence of how he thinks.
+Chess and poker led to finding edges: work out what the price assumes, find where it's wrong, know what would prove you wrong. Evidence: a #1-of-216 sports model, a regression finding at the Rams, private credit underwriting at ACORE, PE sourcing at Bregal Sagemount, and evaluating stock pitches at the Stanford Blyth Fund. Tishman Speyer acquisitions (summer 2027) stays listed as next. The site mirrors the investing resume (`assets/resume.pdf`), not the real estate one. Outside work: century rides, mountains, and trying everything on a menu at least once, tracked on Beli. A neighboring student site cannot truthfully copy this specific path and the Eats and Rides pages as evidence of how he thinks.
 
 ## Operating Context
 Visitors skim. They look for employers, dates, results and a way to contact him (email, LinkedIn, resume PDF). Sections: About, Work (path story plus cards), Play (rides and bike photos), Eats (Beli ranking, best and worst).

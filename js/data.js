@@ -7,25 +7,25 @@
 
 window.SITE = {
   name: "Ethan Seung",
-  updated: "November 2026", // shown in the footer; bump it when you change things
+  updated: "December 2026", // shown in the footer; bump it when you change things
   eyebrow: "Stanford · Data Science · Problem-Solving Junkie",
   headshot: "photos/headshot.jpg",
   babyPhoto: "photos/baby.jpg", // shows on the S♥ card ("then")
   email: "eseung@stanford.edu",
   linkedin: "https://www.linkedin.com/in/ethan-seung",
-  resume: "assets/resume.pdf",
+  resume: "assets/resume.pdf?v=20261209",
   beli: "https://beliapp.co/app/ethanseung",
 
   /* ---------------- ABOUT ---------------- */
   intro: [
-    "I call myself a problem-solving junkie. I love finding an edge, from chess and poker to the sports analytics I did in high school, and real estate has the biggest ones.",
-    "Most of it trades privately, with no exchange and no public prices, so the edge is the information.",
+    "I call myself a problem-solving junkie. I love finding an edge, from chess and poker to the sports analytics I did in high school, and now in investing.",
+    "It's the same game at every table: work out what the price already assumes, find where it's wrong, and know what would prove me wrong before I bet.",
     "The rest of the time I'm on a bike, on a mountain, or ordering the strangest thing on the menu.",
   ],
   now: [
     "Getting one more century cycling ride in",
+    "Evaluating stock pitches and voting on allocations for the Stanford Blyth Fund",
     "Tishman Speyer acquisitions internship, New York, summer 2027",
-    "Running firm relations for the Stanford Real Estate Association",
   ],
 
   /* ---------------- WORK ---------------- */
@@ -36,8 +36,10 @@ window.SITE = {
     dates: "Expected Jun. 2029",
     details: [
       "GPA: 3.97 / 4.00",
+      "Coursework: Probability Theory, Statistical Inference, Linear Algebra & Matrix Theory, Economic Analysis I",
+      "Stanford Blyth Fund — Analyst",
       "Stanford Real Estate Association — VP, Corporate and Industry Partnerships",
-      "Stanford Cycling Club · Stanford Blyth Fund · Stanford Ski Club",
+      "Stanford Cycling Club · Stanford Ski Club",
     ],
   },
   experience: [
@@ -51,41 +53,55 @@ window.SITE = {
       bullets: [],
     },
     {
+      company: "Stanford Blyth Fund",
+      blurb: "Evaluate member stock pitches and vote on allocations for the fund's $300K long-only portfolio.",
+      logo: "stanford.edu",
+      role: "Analyst",
+      location: "Stanford, CA",
+      dates: "Oct. 2025 – Present",
+      bullets: [
+        "Evaluate member stock pitches and vote on allocations for the fund’s $300K long-only portfolio",
+        "Completed fund training workshops in equity research, valuation, and stock pitching",
+      ],
+    },
+    {
       company: "ACORE Capital",
-      blurb: "Underwrote 57 prospective deals (~$8B), 11 of them quoted (~$1.4B). Built stabilized cash flows, sized senior loans, mezzanine debt, and preferred equity, led broker Q&A, and drafted IC memo sections for two loans taken to investment committee. Built an AI-agent council that reviews third-party reports and flags diligence issues.",
+      blurb: "Underwrote 56 prospective deals (~$8B), modeling cash flows from T-12s and rent rolls and sizing loans to LTV, debt yield, and DSCR. Supported two loans through IC approval and closing. Built an AI-agent council that reviews third-party reports and flags diligence issues.",
       logo: "acorecapital.com", // company website, used to show its logo
       logoPad: true, // shrink the logo a bit inside its tile instead of filling it
-      role: "Summer Analyst",
+      role: "Summer Analyst, Private Credit",
       location: "Los Angeles, CA",
       dates: "Jun. – Aug. 2026",
       bullets: [
-        "Underwrote 57 prospective deals (~$8B), 11 of them quoted (~$1.4B), across data center, industrial, multifamily, retail, self-storage, hotel, and office",
-        "Built stabilized cash flows, reconciling sponsor NOI against independent market rent, absorption, tenant credit, and expense assumptions drawn from lease comps, third-party reports, and market data",
-        "Sized senior loans, mezzanine debt, and preferred equity to LTV, debt yield, and DSCR constraints",
-        "Led broker Q&A on live deals and drafted IC memo sections for 2 loans taken to investment committee",
+        "Underwrote 56 prospective deals (~$8B) across data center, industrial, multifamily, retail, self-storage, hotel, and office",
+        "Modeled cash flows from T-12s and rent rolls, sizing loans to LTV, debt yield, and DSCR through broker Q&A",
+        "Supported 2 of these loans through IC approval and closing, drafting quote sheets and IC memo sections",
         "Built an AI-agent council that reviews third-party reports (appraisal, PCA, Phase I) and flags issues in due diligence",
       ],
     },
     {
       company: "Bregal Sagemount",
-      blurb: "Partner-led training in deal origination, diligence, valuation, and LBO modeling. Sourced and evaluated six software companies against the firm's criteria and presented the target list to the partners.",
+      blurb: "Sourced six bootstrapped software companies, assessed their business models against the fund's criteria, and presented the target list to the partners. Eight-week partner-led curriculum in diligence, valuation, and LBO modeling.",
       logo: "sagemount.com", // company website, used to show its logo
-      role: "Spring Analyst",
+      role: "Spring Analyst, Private Equity",
       location: "Palo Alto, CA",
       dates: "Apr. – May 2026",
       bullets: [
-        "Completed partner-led curriculum covering deal origination, financial due diligence, valuation, and LBO modeling",
-        "Sourced and evaluated 6 software companies against Sagemount’s investment criteria, presenting target list to partners",
+        "Sourced and assessed the business models of 6 bootstrapped software companies against the fund’s investment criteria; presented the target list to partners at the firm",
+        "Completed an 8-week partner-led curriculum in diligence, valuation, and LBO modeling",
       ],
     },
     {
       company: "Los Angeles Rams",
-      blurb: "Analyzed college and pro running-back data to identify performance correlations and predict opponents' draft picks.",
+      blurb: "Ran regressions on college and NFL play-by-play data to find what predicts running-back success. College yards after contact on receptions was the strongest predictor of NFL rushing efficiency.",
       logo: "therams.com", // company website, used to show its logo
       role: "Summer Data Analyst",
       location: "Los Angeles, CA",
       dates: "Jul. – Aug. 2024",
-      bullets: ["Analyzed running-back college and pro play-by-play data to identify draft-round performance correlations"],
+      bullets: [
+        "Ran regression and correlation analyses on college and NFL play-by-play data to identify predictors of running-back pro performance and draft-round value",
+        "Found college yards-after-contact on receptions was the strongest predictor of NFL rushing efficiency",
+      ],
     },
     {
       company: "Cimulate (acquired by Salesforce, 2026)",
@@ -100,27 +116,31 @@ window.SITE = {
   ],
   // ---- Work page: the story + one card per stop. `learned` is my own one-line takeaway (optional).
   work: {
-    story: "It started at the chess board and the poker table, where the edge is knowing something the other side doesn't. I chased that into sports analytics, then AI, then real estate, where prices and deal terms are mostly private and the edge is the information. Next stop: Tishman Speyer.",
+    story: "It started at the chess board and the poker table: figure out what the other side believes, find where they're wrong, and only bet when the odds are yours. Since then: a sports model that finished first of 216 teams, private credit deals rebuilt from the rent rolls up instead of from the sponsor's numbers, and now stock pitches at the Blyth Fund.",
     cards: [
-      { id: "acore", date: "Summer 2026", short: "ACORE", tag: "Real estate credit", company: "ACORE Capital", logo: "acorecapital.com", logoPad: true, role: "Summer Analyst", when: "2026",
-        stat: "57 deals", statLabel: "~$8B underwritten · 11 quoted",
-        line: "Underwrote loans across seven property types, quoted 11 of them (~$1.4B), drafted IC memo sections for two loans taken to investment committee, and built an AI-agent council for diligence.",
+      { id: "blyth", date: "Since Oct. 2025", short: "Blyth Fund", tag: "Public equities", company: "Stanford Blyth Fund", logo: "stanford.edu", role: "Analyst", when: "Now",
+        stat: "$300K", statLabel: "long-only portfolio",
+        line: "Evaluate member stock pitches and vote on how the fund's $300K long-only portfolio is allocated. Trained in equity research, valuation, and stock pitching through the fund's workshops.",
         learned: "" },
-      { id: "sagemount", date: "Spring 2026", short: "Sagemount", tag: "Private equity", company: "Bregal Sagemount", logo: "sagemount.com", role: "Spring Analyst", when: "2026",
-        stat: "6 targets", statLabel: "sourced and pitched",
-        line: "Sourced and evaluated software companies against the firm's criteria and presented them to the partners.",
+      { id: "acore", date: "Summer 2026", short: "ACORE", tag: "Private credit", company: "ACORE Capital", logo: "acorecapital.com", logoPad: true, role: "Summer Analyst, Private Credit", when: "2026",
+        stat: "56 deals", statLabel: "~$8B underwritten",
+        line: "Built each deal's cash flow from T-12s and rent rolls across seven property types, sized loans to LTV, debt yield, and DSCR through broker Q&A, and supported two loans through IC approval and closing. Also built an AI-agent council that flags issues in third-party diligence reports.",
+        learned: "" },
+      { id: "sagemount", date: "Spring 2026", short: "Sagemount", tag: "Private equity", company: "Bregal Sagemount", logo: "sagemount.com", role: "Spring Analyst, Private Equity", when: "2026",
+        stat: "6 targets", statLabel: "sourced and pitched to partners",
+        line: "Sourced bootstrapped software companies, assessed their business models against the fund's criteria, and presented the target list to the partners.",
         learned: "" },
       { id: "wharton", date: "2024", short: "Wharton", tag: "Sports analytics", company: "Wharton Data Science Competition", logo: "wharton.upenn.edu", role: "Team lead", when: "2024",
         stat: "#1 of 216", statLabel: "teams",
-        line: "Led a four-person team building a Whole-History Rating model to predict soccer match outcomes. Published twice in the Wharton Sports Analytics Journal.",
+        line: "Led a four-person team building a Whole-History Rating model to quantify soccer team strength and price head-to-head win probabilities. Judged by ESPN, Susquehanna (SIG), and StatsBomb.",
         learned: "" },
       { id: "cimulate", date: "Summer 2024", short: "Cimulate", tag: "AI", company: "Cimulate", logo: "cimulate.ai", logoPad: true, role: "AI Engineering Intern", when: "2024",
         stat: "~60%", statLabel: "less compute",
-        line: "Built memory tagging for the LLM system and benchmarked new models. Acquired by Salesforce in 2026.",
+        line: "Cut LLM compute costs by integrating and benchmarking new models, and built memory tags for the LLM's memory system. Founded by MIT professor Vivek Farias; acquired by Salesforce in 2026.",
         learned: "" },
       { id: "rams", date: "Summer 2024", short: "Rams", tag: "Sports analytics", company: "Los Angeles Rams", logo: "therams.com", role: "Summer Data Analyst", when: "2024",
-        stat: "RB × draft", statLabel: "college + pro running-back data",
-        line: "Analyzed college and pro running-back data to find performance correlations and predict opponents' draft picks.",
+        stat: "#1", statLabel: "predictor: yards after contact",
+        line: "Ran regressions on college and NFL play-by-play data to find which college stats predict running-back success. The answer was college yards after contact on receptions, the strongest predictor of NFL rushing efficiency.",
         learned: "" },
     ],
     next: { id: "tishman", short: "Tishman Speyer", tag: "Next", company: "Tishman Speyer", logo: "tishmanspeyer.com", role: "Incoming Acquisitions Summer Analyst", when: "2027", date: "Summer 2027", stat: "Up next", statLabel: "Acquisitions, New York", line: "Joining the Acquisitions team in New York.", learned: "" },
@@ -129,18 +149,14 @@ window.SITE = {
   leadership: [
     { name: "Stanford Real Estate Association", role: "VP, Corporate and Industry Partnerships", when: "Sep. 2026 – Present",
       line: "Leads relationships with real estate equity, lending, and advisory firms, and organizes office visits and recruiting events (like TPG Real Estate) that connect members with people in the industry." },
-    { name: "Hines Skyline Scholars", role: "2026 cohort", when: "Jun. – Aug. 2026",
-      line: "Studied Hines case studies and the acquisitions process, underwriting, and fund structure of Hines Global Income Trust, a $6.5B non-traded REIT." },
-    { name: "NAIOP University Challenge", role: "Student Developer", when: "Dec. 2025 – Mar. 2026",
-      line: "Underwrote a 1.2M SF office, multifamily, and retail development to levered returns, then sized its construction debt and equity and stress-tested the assumptions with GC, architecture, and brokerage partners." },
+    { name: "Wharton Sports Analytics Journal", role: "Published author (2×)", when: "2024",
+      line: "“Calculating Win Probabilities of Any Matchup of Soccer Teams” (Special Edition, 2024) and “Evaluating the Impact of NFL Special Teams on Winning” (Spring 2024)." },
   ],
   awards: [
     { title: "Wharton Data Science Competition — 2024 Winner", detail: "#1 of 216 teams; led a four-person team predicting soccer match outcomes" },
     { title: "Wharton Sports Analytics Journal — Published Author (2×)", detail: "“Calculating Win Probabilities of Any Matchup of Soccer Teams” (Special Ed. 2024) · “Evaluating the Impact of NFL Special Teams on Winning” (Spring 2024)" },
-    { title: "Hines Skyline Scholars", detail: "2026 Cohort" },
-    { title: "Eastdil Secured RE Finance Training Program", detail: "2026" },
   ],
-  skills: ["Excel", "Financial Modeling", "Argus", "CoStar", "Python", "R", "Java", "C++"],
+  skills: ["Python", "R", "C++", "Java", "Excel", "PowerPoint"],
 
   /* ---------------- PLAY ---------------- */
   // Two featured century rides. `profile` = rough elevation samples (any units),

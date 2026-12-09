@@ -214,7 +214,7 @@
       </div>
       ${S.leadership?.length ? `
       <section class="leadership">
-        <h2 class="sec-title">${suit("♣")}Leadership<span>Beyond the job titles</span></h2>
+        <h2 class="sec-title">${suit("♣")}Leadership &amp; research<span>Beyond the job titles</span></h2>
         <ul class="lead-list">
           ${S.leadership.map((l) => `<li><p class="lead-when">${esc(l.when)}</p><h3>${esc(l.name)}</h3><p class="role">${esc(l.role)}</p><p class="blurb">${esc(l.line)}</p></li>`).join("")}
         </ul>
@@ -727,7 +727,7 @@
     const dir = first ? 0 : Math.sign(ORDER.indexOf(tab) - ORDER.indexOf(current));   // +1 = moving right
     current = tab;
     const tabInfo = TABS.find((t) => t.id === tab);
-    document.title = tabInfo ? `${tabInfo.label} · ${S.name}` : `${S.name} · Stanford, real estate`;
+    document.title = tabInfo ? `${tabInfo.label} · ${S.name}` : `${S.name} · Stanford, investing`;
     const main = $("#main");
     if (first || !dir || reduceMotion || !main.animate) { render(tab); return; }
     // swipe: old page slides out one way, new page slides in from the other side
